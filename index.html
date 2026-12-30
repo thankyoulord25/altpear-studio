@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOCTONE — Видео-обложки WB/Ozon и сайты за 24–72 часа</title>
+<meta name="description" content="Делаем продающие видео-обложки для Wildberries и Ozon за 24 часа и сайты с Telegram-ботами за 72 часа. Бесплатное живое превью вашего проекта до оплаты." />
+<style>
+  :root {
+    --bg: #090B0E;
+    --bg-elev: #111419;
+    --surface: rgba(255, 255, 255, 0.04);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #F4F1EA;
+    --muted: rgba(244, 241, 234, 0.64);
+    --accent: #C8A26A;
+    --accent-hover: #D9B680;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Nav */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(9, 11, 14, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 14px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #090B0E;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-ghost {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.28); }
+
+  /* Hero */
+  .hero {
+    padding: 84px 0 64px;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 780px;
+    height: 440px;
+    background: radial-gradient(ellipse at center, rgba(200, 162, 106, 0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(36px, 5.5vw, 64px);
+    font-weight: 750;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    max-width: 860px;
+    margin-bottom: 20px;
+  }
+  .hero-lead {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--muted);
+    max-width: 660px;
+    margin-bottom: 34px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .metric-val {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .metric-lbl {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .section-tag {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+  .section-sub {
+    color: var(--muted);
+    max-width: 440px;
+    font-size: 15px;
+  }
+
+  /* Video showcase */
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .case-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .case-video-wrap {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background: #000;
+    overflow: hidden;
+  }
+  .case-video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .case-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(9, 11, 14, 0.72);
+    border: 1px solid rgba(255,255,255,0.16);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .case-body {
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .case-title { font-size: 17px; font-weight: 650; }
+  .case-meta { font-size: 13px; color: var(--muted); }
+
+  /* Two service lines */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .service-card h3 {
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+  .service-card p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text);
+  }
+  .checklist li::before {
+    content: "—";
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .price { font-size: 28px; font-weight: 750; color: var(--accent); }
+  .price-note { font-size: 13px; color: var(--muted); }
+
+  /* Interactive estimator */
+  .calc-box {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .calc-controls { display: flex; flex-direction: column; gap: 20px; }
+  .ctrl-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 550;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent);
+    color: #090B0E;
+    border-color: var(--accent);
+  }
+  .calc-result {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .calc-sum { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
+  .calc-eta { font-size: 14px; color: var(--muted); }
+
+  /* Process */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+  }
+  .step-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .step-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .step-card p { font-size: 14px; color: var(--muted); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0 48px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .cases-grid, .services-grid, .calc-box, .steps-grid { grid-template-columns: 1fr; }
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand"><span class="brand-dot"></span>NOCTONE</div>
+      <div class="nav-links">
+        <a href="#cases">Примеры видео</a>
+        <a href="#services">Услуги</a>
+        <a href="#calc">Калькулятор</a>
+        <a href="#process">Как работаем</a>
+      </div>
+      <a class="btn btn-primary" id="nav-cta" href="#calc">Получить превью</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="kicker">Производство кодом · 24–72 часа</div>
+      <h1>Видео-обложки WB/Ozon и сайты с ботами. Сначала превью — потом оплата.</h1>
+      <p class="hero-lead">
+        Собираем студийные видео-обложки в 3:4 и 1:1 по строгим правилам модерации Ozon и Wildberries, а также сайты с Telegram-ботами заявок. Бесплатно показываем 5-секундное превью вашего товара или рабочий прототип сайта до старта.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calc">Рассчитать и получить превью</a>
+        <a class="btn btn-ghost" href="#cases">Смотреть 3 готовых примера</a>
+      </div>
+      <div class="metrics">
+        <div>
+          <div class="metric-val">24 ч</div>
+          <div class="metric-lbl">Сдача видео-обложки под ключ</div>
+        </div>
+        <div>
+          <div class="metric-val">100%</div>
+          <div class="metric-lbl">Проходит модерацию Ozon и WB</div>
+        </div>
+        <div>
+          <div class="metric-val">48–72 ч</div>
+          <div class="metric-lbl">Сайт + Telegram-бот заявок</div>
+        </div>
+        <div>
+          <div class="metric-val">0 ₽</div>
+          <div class="metric-lbl">За первое 5-сек превью вашего товара</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="cases">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Живые примеры · Формат 3:4 (1080×1440)</div>
+          <h2>Видео-обложки, которые останавливают ленту</h2>
+        </div>
+        <p class="section-sub">Понятны без звука, весят до 6 МБ (лимит Ozon 20 МБ), без запрещённых слов и визуального мусора.</p>
+      </div>
+      <div class="cases-grid">
+        <article class="case-card">
+          <div class="case-video-wrap">
+            <span class="case-badge">Электроника · 3:4</span>
+            <video src="media/case1_headphones_anc_3x4.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="case-body">
+            <div class="case-title">AURA PRO ANC — Наушники</div>
+            <div class="case-meta">12 с · 1080×1440 · 30 fps · Тёмная студийная тема</div>
+          </div>
+        </article>
+        <article class="case-card">
+          <div class="case-video-wrap">
+            <span class="case-badge">Косметика · 3:4</span>
+            <video src="media/case2_serum_glow_3x4.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="case-body">
+            <div class="case-title">AMBER GLOW — Сыворотка</div>
+            <div class="case-meta">12 с · 1080×1440 · 30 fps · Светлая editorial-тема</div>
+          </div>
+        </article>
+        <article class="case-card">
+          <div class="case-video-wrap">
+            <span class="case-badge">Дом и кофе · 3:4</span>
+            <video src="media/case3_tumbler_brew_3x4.mp4" autoplay muted loop playsinline></video>
+          </div>
+          <div class="case-body">
+            <div class="case-title">MONO THERMO — Термостакан</div>
+            <div class="case-meta">12 с · 1080×1440 · 30 fps · Премиум минимализм</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Услуги и тарифы</div>
+          <h2>Два направления под быстрый результат</h2>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <h3>Видео-обложки для WB, Ozon и Reels</h3>
+            <p>Из ваших фото товара собираем динамичную 12-секундную видео-обложку с ключевыми выгодами, цифрами и фирменной палитрой.</p>
+            <ul class="checklist">
+              <li>Строго под требования Ozon (3:4 / 1:1, до 20 МБ, без запрещённых слов) и WB</li>
+              <li>Понятно без звука — крупная типографика читается с экрана смартфона</li>
+              <li>5-секундное превью с вашим товаром бесплатно до оплаты</li>
+              <li>Пакеты на линейку товаров со скидкой до 35%</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <div>
+              <div class="price">от 3 000 ₽</div>
+              <div class="price-note">1 товар — 3 000 ₽ · 3 товара — 7 900 ₽ · 10 товаров — 22 000 ₽</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <h3>Сайт + Telegram-бот заявок за 72 часа</h3>
+            <p>Быстрый современный сайт для вашего бизнеса или бренда с моментальной отправкой заявок в Telegram — без конструкторов-шаблонов.</p>
+            <ul class="checklist">
+              <li>Адаптация под смартфон (iPhone/Android) и ПК, загрузка менее 1 секунды</li>
+              <li>Бесплатный кликабельный прототип главной страницы до предоплаты</li>
+              <li>Интерактивный калькулятор, каталог, форма записи в Telegram-бот</li>
+              <li>Официальный чек самозанятого, помощь с доменом и бесплатным хостингом</li>
+            </ul>
+          </div>
+          <div class="price-row">
+            <div>
+              <div class="price">от 20 000 ₽</div>
+              <div class="price-note">Лендинг + бот — 20 000 ₽ · Многостраничный сайт — от 35 000 ₽</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calc">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Быстрый расчёт</div>
+          <h2>Соберите задачу и получите бесплатное превью</h2>
+        </div>
+      </div>
+      <div class="calc-box">
+        <div class="calc-controls">
+          <div>
+            <span class="ctrl-label">1. Что нужно сделать</span>
+            <div class="pill-group" id="type-group">
+              <button class="pill active" data-type="wb1">1 видео-обложка</button>
+              <button class="pill" data-type="wb3">Пакет 3 товара</button>
+              <button class="pill" data-type="wb10">Пакет 10 товаров</button>
+              <button class="pill" data-type="site">Сайт + ТГ-бот</button>
+            </div>
+          </div>
+          <div>
+            <span class="ctrl-label">2. Дополнительно</span>
+            <div class="pill-group" id="addon-group">
+              <button class="pill active" data-addon="none">Базовый формат (3:4)</button>
+              <button class="pill" data-addon="multi">+ Адаптация 1:1 и 9:16 (+1 500 ₽)</button>
+            </div>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="ctrl-label" style="margin:0;">Ориентир стоимости</div>
+          <div class="calc-sum" id="calc-price">3 000 ₽</div>
+          <div class="calc-eta" id="calc-eta">Срок: 24 часа · Бесплатное 5-сек превью до оплаты</div>
+          <a class="btn btn-primary" id="tg-order-btn" target="_blank" rel="noopener">Написать и получить превью</a>
+          <div style="font-size:12px;color:var(--muted);">Отвечаем в течение 15 минут · Почта: denchernovproduction@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-tag">Без риска</div>
+          <h2>3 шага до готового результата</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">ШАГ 01</div>
+          <h3>Присылаете артикул или задачу</h3>
+          <p>Достаточно ссылки на карточку WB/Ozon или короткого описания бизнеса. Бриф на 10 страниц не нужен.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">ШАГ 02</div>
+          <h3>Получаете живое превью за 2 часа</h3>
+          <p>Показываем 5-секундный фрагмент вашей обложки или кликабельный прототип главной страницы — бесплатно.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">ШАГ 03</div>
+          <h3>Сдаём финал и даём чек</h3>
+          <p>После одобрения собираем полную версию за 24–72 часа, проверяем по правилам площадок и выдаём чек НПД.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026–2027 NOCTONE · Видео-продакшн и веб-разработка</div>
+      <div>denchernovproduction@gmail.com</div>
+    </div>
+  </footer>
+
+<script>
+  // Update Telegram handle here before publishing
+  const CONTACT = {
+    telegram: 'noctone_studio',
+    email: 'denchernovproduction@gmail.com'
+  };
+
+  const PLANS = {
+    wb1:  { name: '1 видео-обложка WB/Ozon', price: 3000, eta: 'Срок: 24 часа · Бесплатное 5-сек превью до оплаты' },
+    wb3:  { name: 'Пакет 3 видео-обложки WB/Ozon', price: 7900, eta: 'Срок: 1–2 дня · Экономия 1 100 ₽' },
+    wb10: { name: 'Пакет 10 видео-обложек WB/Ozon', price: 22000, eta: 'Срок: 3–4 дня · 2 200 ₽ за товар' },
+    site: { name: 'Сайт + Telegram-бот заявок', price: 20000, eta: 'Срок: 48–72 часа · Бесплатный прототип до оплаты' }
+  };
+
+  let currentType = 'wb1';
+  let currentAddon = 'none';
+
+  function updateCalc() {
+    const plan = PLANS[currentType];
+    const addonPrice = (currentAddon === 'multi' && currentType !== 'site') ? 1500 : 0;
+    const total = plan.price + addonPrice;
+    document.getElementById('calc-price').textContent = total.toLocaleString('ru-RU') + ' ₽';
+    document.getElementById('calc-eta').textContent = plan.eta;
+    const text = `Здравствуйте! Интересует: ${plan.name}${addonPrice ? ' + адаптация 1:1 и 9:16' : ''} (${total.toLocaleString('ru-RU')} ₽). Хочу бесплатное превью.`;
+    const url = CONTACT.telegram
+      ? `https://t.me/${CONTACT.telegram}?text=${encodeURIComponent(text)}`
+      : `mailto:${CONTACT.email}?subject=${encodeURIComponent(plan.name)}&body=${encodeURIComponent(text)}`;
+    document.getElementById('tg-order-btn').href = url;
+  }
+
+  document.querySelectorAll('#type-group .pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#type-group .pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentType = btn.dataset.type;
+      updateCalc();
+    });
+  });
+
+  document.querySelectorAll('#addon-group .pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#addon-group .pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentAddon = btn.dataset.addon;
+      updateCalc();
+    });
+  });
+
+  updateCalc();
+</script>
+</body>
+</html>
