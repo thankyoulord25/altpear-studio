@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <style>
+    .mark { fill: #1D1D1F; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #F5F5F7; }
+    }
+  </style>
+  <path class="mark" d="M498 228 L428 112 C474 96 522 118 534 166 L516 228 Z" />
+  <path class="mark" fill-rule="evenodd" clip-rule="evenodd" d="M512 256 C432 256 382 320 368 402 C356 472 308 524 270 594 C228 670 226 760 268 836 C310 912 396 952 512 952 C628 952 714 912 756 836 C798 760 796 670 754 594 C716 524 668 472 656 402 C642 320 592 256 512 256 Z M648 486 C582 544 510 622 454 714 C444 730 462 748 478 738 C564 684 636 606 686 520 C696 502 666 470 648 486 Z" />
+</svg>
