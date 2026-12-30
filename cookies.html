@@ -3,16 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <title>Политика использования файлов Cookie и локального хранилища — Альтпир Студио (Altpear Studio)</title>
+    <title>Политика использования файлов Cookie и локального хранилища — Альтпир (Altpear)</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <style>
-      :root { color-scheme: light; }
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --ink: #1d1d1f;
+        --body: #3a3a3c;
+        --muted: #6e6e73;
+        --border: rgba(0, 0, 0, 0.08);
+        --accent: #1b5bff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #09090b;
+          --ink: #f5f5f7;
+          --body: #c7c7cc;
+          --muted: #a1a1a6;
+          --border: rgba(255, 255, 255, 0.12);
+          --accent: #6ea2ff;
+        }
+      }
       body {
         margin: 0;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-        background: #ffffff;
-        color: #1d1d1f;
+        background: var(--bg);
+        color: var(--ink);
         line-height: 1.65;
         -webkit-font-smoothing: antialiased;
       }
@@ -29,21 +48,21 @@
         flex-wrap: wrap;
         padding-bottom: 20px;
         margin-bottom: 28px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        border-bottom: 1px solid var(--border);
         font-size: 13px;
       }
-      a { color: #1b5bff; text-decoration: none; font-weight: 500; }
+      a { color: var(--accent); text-decoration: none; font-weight: 500; }
       a:hover { text-decoration: underline; }
-      .meta { color: #6e6e73; }
+      .meta { color: var(--muted); }
       h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 24px; }
       h2 { font-size: 16px; margin: 24px 0 8px; }
-      p { font-size: 15px; color: #3a3a3c; margin: 0; }
+      p { font-size: 15px; color: var(--body); margin: 0; }
       footer {
         margin-top: 48px;
         padding-top: 20px;
-        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        border-top: 1px solid var(--border);
         font-size: 12.5px;
-        color: #6e6e73;
+        color: var(--muted);
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
@@ -53,19 +72,19 @@
   <body>
     <main>
       <div class="top">
-        <a href="./">← Вернуться на сайт Альтпир Студио (Altpear Studio)</a>
-        <span class="meta">Редакция от 30.12.2026</span>
+        <a href="./">← Вернуться на сайт Альтпир (Altpear)</a>
+        <span class="meta">Редакция от 31.12.2026</span>
       </div>
       <h1>Политика использования файлов Cookie и локального хранилища</h1>
       
       <section>
         <h2>1. Строго необходимые хранилища (без трекинга)</h2>
-        <p>Для запоминания вашего выбора в баннере приватности используется единственная техническая запись в localStorage браузера (altpear_cookie_consent_v2). Сторонние рекламные cookie, пиксели соцсетей и трекеры на сайте отсутствуют.</p>
+        <p>Для запоминания вашего выбора в баннере приватности и выбранной темы оформления используются технические записи в localStorage браузера (altpear_cookie_consent_v2, altpear_theme). Сторонние рекламные cookie, пиксели соцсетей и трекеры на сайте отсутствуют.</p>
       </section>
 
       <section>
         <h2>2. Обезличенная аналитика только по явному согласию (Opt-in)</h2>
-        <p>До нажатия кнопки «Принять все» или включения переключателя в настройках сайт не отправляет ни одного аналитического события. При явном согласии фиксируются исключительно обезличенные события интерфейса (выбор услуги или нажатие кнопки) без IP-адресов, профилирования и передачи третьим лицам.</p>
+        <p>До нажатия кнопки «Принять все» или включения переключателя в настройках сайт не отправляет ни одного аналитического события. При явном согласии фиксируются исключительно обезличенные события интерфейса без IP-адресов, профилирования и передачи третьим лицам.</p>
       </section>
 
       <section>
@@ -73,7 +92,7 @@
         <p>Если в вашем браузере включён сигнал Global Privacy Control (GPC) или Do Not Track (DNT), аналитика автоматически блокируется. Вы можете изменить или отозвать выбор в любой момент через ссылку «Настройки cookie» в нижней части сайта.</p>
       </section>
       <footer>
-        <span>Альтпир Студио · Altpear Studio © 2026–2027 (Самозанятый НПД, РФ)</span>
+        <span>Альтпир · Altpear © 2026–2027 (Самозанятый НПД, РФ)</span>
         <a href="./privacy.html">Политика ПДн</a>
         <a href="./consent.html">Согласие на ПДн</a>
         <a href="./offer.html">Публичная оферта</a>
