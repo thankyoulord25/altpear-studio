@@ -1,0 +1,1 @@
+# disable jekyll so .well-known/security.txt is served directly
