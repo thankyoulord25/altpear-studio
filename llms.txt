@@ -10,13 +10,14 @@
 - **Единая система:** Сайт + Telegram-бот – 3 190 ₽ (48–72 ч), Полный запуск (Сайт + Бот + Видео) – 5 190 ₽ (72 ч).
 
 ## Контакты
-- **Сайт:** https://altpear-studio.vercel.app/
+- **Сайт:** https://altpear.com/
 - **Telegram-бот 24/7 (заявки и бесплатный пример):** https://t.me/altpear_bot
-- **Официальная почта:** mailto:altpearstudio@gmail.com
+- **Официальная почта:** mailto:hello@altpear.com
+- **YouTube:** https://www.youtube.com/@Altpear
 - **GitHub:** https://github.com/thankyoulord25/altpear-studio
 
 ## Правовые документы (152-ФЗ, 156-ФЗ, 168-ФЗ, GDPR, CCPA)
-- [Политика обработки персональных данных](https://altpear-studio.vercel.app/privacy.html)
-- [Отдельное согласие на обработку ПДн (156-ФЗ)](https://altpear-studio.vercel.app/consent.html)
-- [Публичная оферта](https://altpear-studio.vercel.app/offer.html)
-- [Приватность и cookie](https://altpear-studio.vercel.app/cookies.html)
+- [Политика обработки персональных данных](https://altpear.com/privacy.html)
+- [Отдельное согласие на обработку ПДн (156-ФЗ)](https://altpear.com/consent.html)
+- [Публичная оферта](https://altpear.com/offer.html)
+- [Приватность и cookie](https://altpear.com/cookies.html)

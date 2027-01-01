@@ -1,6 +1,6 @@
-Contact: mailto:altpearstudio@gmail.com
+Contact: mailto:hello@altpear.com
 Contact: https://t.me/altpear_bot
-Canonical: https://altpear-studio.vercel.app/.well-known/security.txt
+Canonical: https://altpear.com/.well-known/security.txt
 Preferred-Languages: ru, en
 Expires: 2027-12-30T23:59:59.000Z
-Policy: https://altpear-studio.vercel.app/privacy.html
+Policy: https://altpear.com/privacy.html
