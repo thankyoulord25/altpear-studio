@@ -6,67 +6,19 @@
     <meta name="color-scheme" content="only light" />
     <meta name="darkreader-lock" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests" />
     <title>Политика обработки персональных данных (152-ФЗ, GDPR, CCPA) – Altpear (Альтпир)</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <style>
-      :root {
-        color-scheme: only light;
-        --bg: #ffffff;
-        --ink: #1d1d1f;
-        --body: #3a3a3c;
-        --muted: #6e6e73;
-        --border: rgba(0, 0, 0, 0.08);
-        --accent: #1b5bff;
-      }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-        background: var(--bg);
-        color: var(--ink);
-        line-height: 1.65;
-        -webkit-font-smoothing: antialiased;
-      }
-      main {
-        max-width: 740px;
-        margin: 0 auto;
-        padding: 48px 24px 72px;
-      }
-      .top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-        padding-bottom: 20px;
-        margin-bottom: 28px;
-        border-bottom: 1px solid var(--border);
-        font-size: 13px;
-      }
-      a { color: var(--accent); text-decoration: none; font-weight: 500; }
-      a:hover { text-decoration: underline; }
-      .meta { color: var(--muted); }
-      h1 { font-size: clamp(24px, 4vw, 32px); line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 24px; }
-      h2 { font-size: 16px; margin: 24px 0 8px; }
-      p { font-size: 15px; color: var(--body); margin: 0; }
-      footer {
-        margin-top: 48px;
-        padding-top: 20px;
-        border-top: 1px solid var(--border);
-        font-size: 12.5px;
-        color: var(--muted);
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px;
-      }
-    </style>
+    <link rel="stylesheet" href="./legal.css" />
   </head>
   <body>
-    <main>
-      <div class="top">
+    <header>
+      <nav class="top" aria-label="Навигация документа">
         <a href="./">← Вернуться на сайт Altpear</a>
         <span class="meta">Редакция от 01.01.2027</span>
-      </div>
+      </nav>
+    </header>
+    <main>
       <h1>Политика обработки персональных данных (152-ФЗ, GDPR, CCPA)</h1>
       
       <section>
@@ -93,13 +45,13 @@
         <h2>5. Сроки хранения, сигнал GPC и права пользователя</h2>
         <p>Заявки хранятся не дольше 12 месяцев с момента обращения либо до достижения цели обработки / отзыва согласия. Сайт автоматически уважает сигналы приватности браузера Global Privacy Control (GPC) и Do Not Track (DNT). В соответствии со ст. 14–17 152-ФЗ РФ, ст. 15–22 GDPR и CCPA вы вправе в любой момент запросить копию, исправление или полное удаление данных письмом на altpearstudio@gmail.com или в @altpear_bot – удаление выполняется в течение 24 часов.</p>
       </section>
-      <footer>
-        <span>© 2027 Altpear (Альтпир) · Самозанятый НПД, РФ</span>
-        <a href="./privacy.html">Политика ПДн</a>
-        <a href="./consent.html">Согласие на ПДн</a>
-        <a href="./offer.html">Публичная оферта</a>
-        <a href="./cookies.html">Приватность и cookie</a>
-      </footer>
     </main>
+    <footer>
+      <span>© 2027 Altpear (Альтпир) · Самозанятый НПД, РФ</span>
+      <a href="./privacy.html">Политика ПДн</a>
+      <a href="./consent.html">Согласие на ПДн</a>
+      <a href="./offer.html">Публичная оферта</a>
+      <a href="./cookies.html">Приватность и cookie</a>
+    </footer>
   </body>
 </html>
